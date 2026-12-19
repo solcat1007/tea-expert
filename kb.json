@@ -1,7 +1,7 @@
 {
   "name": "茶叶冲泡诊断专家系统",
-  "description": "基于 MYCIN 置信度的冲泡参数推理 · 20+ 产生式规则",
-  "version": "2.1",
+  "description": "基于 MYCIN 置信度的冲泡参数推理 · 26 条产生式规则",
+  "version": "2.2",
   "author": "SOLCAT Expert Systems Lab",
   "rules": [
     {
@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "TE-01"
+        "TE-01",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "TE-02"
+        "TE-02",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -164,8 +164,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "TE-03"
+        "TE-03",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -267,8 +267,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "TE-05"
+        "TE-05",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -315,8 +315,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "TE-06"
+        "TE-06",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -363,8 +363,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "TE-07"
+        "TE-07",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -411,8 +411,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "TE-08"
+        "TE-08",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -658,8 +658,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "TE-13"
+        "TE-13",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -706,8 +706,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "TE-14"
+        "TE-14",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -802,8 +802,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "TE-16"
+        "TE-16",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -850,8 +850,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "TE-17"
+        "TE-17",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -994,8 +994,276 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "TE-20"
+        "TE-20",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-21",
+      "name": "飘逸杯快出",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "飘逸杯",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "飘逸杯便捷冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:飘逸杯便捷冲泡",
+          "value": "飘逸杯便捷冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-21",
+          "value": "办公室用飘逸杯最省心：投茶后注水，按下滤键即快速出汤，茶水分离避免久泡苦涩；按茶类调水温（绿茶 80-85℃、乌龙红茶沸水），一杯多用、随泡随饮。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-21",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-22",
+      "name": "绿茶中比润泡",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "绿茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "茶水比",
+          "op": "==",
+          "value": "1:30",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "绿茶适中茶水比冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:绿茶适中茶水比冲泡",
+          "value": "绿茶适中茶水比冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-22",
+          "value": "绿茶除 1:50 清淡外，用 1:30 适中茶水比更能泡出饱满鲜爽：85℃ 水温、玻璃杯浸泡 30-40 秒，芽叶舒展观赏性强；比 1:20 更不易苦涩，兼顾浓度与清甜。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "TE-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-23",
+      "name": "老白茶煮饮",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "白茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "煮茶壶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "老白茶煮饮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:老白茶煮饮",
+          "value": "老白茶煮饮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-23",
+          "value": "三年以上的老白茶（寿眉/贡眉）最适合煮饮：先泡后煮，煮茶壶水沸投茶转小火 1-3 分钟，煮出枣香药香、汤感醇厚；新白茶偏鲜爽不宜久煮，煮茶忌反复续水过度稀释。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-23",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-24",
+      "name": "红茶浓强调饮",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "红茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "contains",
+          "value": "浓强刺激",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "红茶浓强/调饮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:红茶浓强/调饮",
+          "value": "红茶浓强/调饮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-24",
+          "value": "偏好浓强口感可用 1:20 茶水比、95-100℃ 冲泡红茶，出汤后加奶加糖调饮不失茶骨；清饮则回到 1:30、90-95℃ 显甜醇。浓泡久浸易涩，出汤要快、杯底留余香。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-24",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-25",
+      "name": "普洱耐泡醒茶",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "黑茶/普洱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "冲泡次数",
+          "op": ">=",
+          "value": 5,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "普洱/黑茶多次冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:普洱/黑茶多次冲泡",
+          "value": "普洱/黑茶多次冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-25",
+          "value": "普洱、黑茶耐泡可冲 7-10 道：沸水醒茶两遍去仓味，前几泡 5-10 秒快出，第五泡起逐次延长 5-10 秒；熟普醇滑、生普回甘，尾水转甜说明内含物释放充分。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "TE-25"
       ],
       "fire_count": 0
     },
